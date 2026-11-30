@@ -62,7 +62,9 @@ def render(D,src):
     # 2026-11-16: Michael placed the summary both at the start and at the end;
     # convert every occurrence. Row paragraphs must begin with a label so the
     # opener cannot swallow later desks that merely mention AI, STOCKS, etc.
-    _SUM_LAB=r"ECONOMY|STOCKS|GEOPOLITICS|GEOPOL|TERROR|QUAKES|HEALTH|DERIVATIVES|COMMODITY|METALS|SPACE|INFRASTRUCT|INFRA|PREDICTIONS|ODDS|TECHNOLOGY|TECH|AI\s*[“\"]BOOST[”\"]|AI BOOST|AI"
+    # 2026-11-30 (Michael pt316u): Section 3 label is now NATURE RISK (quakes, volcano, solar) and
+    # Section 4 is SPACE RISK; the two-word labels must precede SPACE. QUAKES stays for older issues.
+    _SUM_LAB=r"ECONOMY|STOCKS|GEOPOLITICS|GEOPOL|TERROR|NATURE RISK|QUAKES|HEALTH|DERIVATIVES|COMMODITY|METALS|SPACE RISK|SPACE|INFRASTRUCT|INFRA|PREDICTIONS|ODDS|TECHNOLOGY|TECH|AI\s*[“\"]BOOST[”\"]|AI BOOST|AI"
     def _priority_html(m):
         heading=m.group(1).strip()
         date=m.group(2).strip()
