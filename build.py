@@ -1,7 +1,7 @@
 """Usage: python3 build.py [YYYY-MM-DD path/to/slate.docx]
 With args: (re)render that issue into issues/DATE.html. Always regenerates index.html tabs from issues/*.html."""
 import mammoth, os, re, html, sys, json, datetime, subprocess
-sys.path.insert(0,'/workspace/risk-watcher'); from tvv_nav import nav, NAV_CSS, favicon_links, ensure_favicons
+sys.path.insert(0,'/workspace/risk-watcher'); from tvv_nav import nav, NAV_CSS, favicon_links, ensure_favicons, HOME_URL
 T="TechVestVentures Daily Risk Alert Digest"
 def render(D,src):
     imgdir=f"issues/img/{D}"; os.makedirs(imgdir,exist_ok=True); n=[0]
@@ -104,6 +104,9 @@ CSS="""body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:#111;backgro
 #top{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 2px 6px #0002}
 header{border-bottom:3px solid #e8063c;display:flex;align-items:center;gap:14px;padding:8px 16px}
 header img{height:56px}header h1{font-size:1.25rem;margin:0}
+header a.tvv-home{display:flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none;cursor:pointer}
+header a.tvv-home:hover,header a.tvv-home:focus{opacity:.85}
+header a.tvv-home:focus-visible{outline:2px solid #e8063c;outline-offset:2px}
 #tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:6px 12px;background:#f3f3f3;border-bottom:1px solid #ddd;-webkit-overflow-scrolling:touch}
 #tabs button{flex:0 0 auto;font:600 14px Arial,sans-serif;padding:6px 12px;border:1px solid #bbb;border-radius:16px;background:#fff;color:#222;cursor:pointer}
 #tabs button[aria-selected=true]{background:#e8063c;border-color:#e8063c;color:#fff}
@@ -215,5 +218,5 @@ c.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noope
 catch(e){m.innerHTML='<p>Could not load issue '+d+'.</p>'}}
 const TT=document.title;tabs.forEach(t=>t.onclick=()=>{location.hash=t.dataset.d});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));"""
-idx=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T}</title>{og}{favicon_links("assets/")}<link rel="stylesheet" href="assets/style.css"></head><body>{nav("digest")}<div id="top"><header><img src="assets/logo.png" alt="TVV logo"><h1>{T}</h1></header><nav id="tabs" role="tablist" aria-label="Issue dates">{tabs}</nav></div><main id="content"></main><script>{JS}</script></body></html>'''
+idx=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{T}</title>{og}{favicon_links("assets/")}<link rel="stylesheet" href="assets/style.css"></head><body>{nav("digest")}<div id="top"><header><a class="tvv-home" href="{HOME_URL}" aria-label="TechVestVentures home"><img src="assets/logo.png" alt="TVV logo"></a><h1>{T}</h1></header><nav id="tabs" role="tablist" aria-label="Issue dates">{tabs}</nav></div><main id="content"></main><script>{JS}</script></body></html>'''
 ensure_favicons("assets"); open("index.html","w").write(idx); open(".nojekyll","w").write(""); print("tabs:",issues)
